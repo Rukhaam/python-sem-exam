@@ -1,41 +1,27 @@
-for i in range(1,10):
-     if i==9:
-          print(i)
-          i =i+1
-          print(i)
-     else:
-            print(i)       
+"""Examples of for loops, while loops, and nested loops."""
 
+for number in range(1, 10):
+    print(number)  # range() supplies each number, and stop 10 is excluded.
 
-arr = [1,2,3,4,5,6,7,8,9]
-for num in arr:
-     if num==5:
-          print(num)
-          num = num+1
-          print(num)
-     else:
-            print(num)            
-i = 1
+values = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+for number in values:
+    print(number)  # This loop visits every item in the list.
 
-while i <= 5:
-    print(i)
-    i += 1  
+counter = 1
+while counter <= 5:
+    print(counter)  # while repeats until the condition becomes false.
+    counter += 1  # Incrementing avoids an infinite loop.
 
-num = int(input("Enter a positive number: "))
+number = int(input("Enter a positive number: "))  # input() reads text; int() converts it.
 reverse = 0
-
-while num > 0:
-    digit = num % 10
+while number > 0:
+    digit = number % 10  # % returns the final digit.
     reverse = reverse * 10 + digit
-    num //= 10
+    number //= 10  # // removes the final digit.
+print("Reverse:", reverse)
 
-print("Reverse:", reverse)         
-
-
-
-n = 5
-
-for i in range(1, n + 1):
-    for j in range(i):
-        print("*", end=" ")
-    print()
+height = 5
+for row in range(1, height + 1):
+    for _ in range(row):
+        print("*", end=" ")  # end changes the string printed after each star.
+    print()  # print() moves to the next line.

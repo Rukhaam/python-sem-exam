@@ -1,46 +1,27 @@
-a = 10
-b = 20
+"""Examples of if, elif, else, and nested conditions."""
 
-maximum = a if a > b else b
-
+first = 10
+second = 20
+maximum = first if first > second else second  # Ternary form chooses one of two values.
 print("Maximum:", maximum)
 
-
-##example of if else statement
-age  = int(input("enter your age: "))
-
-if age>=18:
+age = int(input("Enter your age: "))
+if age >= 18:
     print("You are eligible to vote")
 else:
-    print("You are not eligible to vote")    
+    print("You are not eligible to vote")
 
-##ex-2
-val = int(input("Enter a number: "))
-if val%2==0:
-    print('even no')
+value = int(input("Enter a number: "))
+if value % 2 == 0:
+    print("Even number")
 else:
-    print('odd no')   
+    print("Odd number")
 
-
-
-a = 10
-b = 50
-c = 30
-
-if a >= b:
-    if a >= c:
-        print("Largest:", a)
-    else:
-        print("Largest:", c)
-else:
-    if b >= c:
-        print("Largest:", b)
-    else:
-        print("Largest:", c)
-
+a, b, c = 10, 50, 30
+largest = max(a, b, c)  # max() compares values and returns the largest.
+print("Largest:", largest)
 
 marks = int(input("Enter marks: "))
-
 if marks < 0 or marks > 100:
     print("Invalid marks")
 elif marks >= 90:
@@ -54,4 +35,4 @@ elif marks >= 60:
 elif marks >= 40:
     print("Grade D")
 else:
-    print("Fail")        
+    print("Fail")

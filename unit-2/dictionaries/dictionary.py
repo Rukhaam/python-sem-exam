@@ -1,158 +1,61 @@
-# # # student = {
-# # #     "name": "Alex",
-# # #     "age": 21,
-# # #     "marks": 95
-# # # }
+"""Examples of dictionary creation, lookup, updates, and nested values."""
 
-# # # print(student['name'])
+student = {
+    "name": "Alex",
+    "age": 21,
+    "marks": 95
+}
+print(student["name"])  # Square brackets look up a value by key.
 
+# dict() builds a dictionary from key-value pairs.
+student = dict([("name", "Alex"), ("age", 21), ("marks", 95)])
+print(student)
 
+removed = student.pop("age")  # pop() removes and returns a key's value.
+print("Removed:", removed)
+print(student)
 
-# # # data = [
-# # #     ("name", "Alex"),
-# # #     ("age", 21),
-# # #     ("marks", 95)
-# # # ]
+del student["marks"]  # del removes a key directly.
+print(student)
+student.clear()  # clear() removes every key and value.
+print(student)
 
-# # # student = dict(data)
-# # # print(student)
+student = {"name": "Alex", "age": 21, "marks": 95}
+for key in student:
+    print(key)  # Iterating a dictionary visits its keys.
+for value in student.values():
+    print(value)  # values() visits every stored value.
 
-# # # student = {
-# # #     "name": "Alex",
-# # #     "age": 21,
-# # #     "marks": 95
-# # # }
+students = {
+    101: {"name": "Alex", "marks": 90},
+    102: {"name": "John", "marks": 85}
+}
+print(students[101]["name"])
+print(students[102]["marks"])
+for roll, details in students.items():
+    print(roll, details["name"], details["marks"])  # items() returns key-value pairs.
 
-# # # removed = student.pop("age")
+print("name" in student)  # in checks dictionary keys.
+print("marks" in student)
+print("Alex" in student.values())  # values() can be searched for a value.
 
-# # # print("Removed:", removed)
-# # # print(student)
+squares = {number: number ** 2 for number in range(1, 6)}
+print(squares)  # A dictionary comprehension creates key-value pairs.
 
-# # # del student["marks"]
+dictionary = {"name": "Rukhaam", "age": 21, "marks": 100}
+dictionary.update({"branch": "CSE"})  # update() adds or changes key-value pairs.
+print(dictionary)
 
-# # # print(student)
-# # # student.clear()
-# # # print(student)
+reference = dictionary.copy()  # copy() makes a separate shallow dictionary.
+reference.update({"age": 22})
+print(reference)
+print(dictionary)
 
-# # # student = {
-# # #     "name": "Alex",
-# # #     "age": 21,
-# # #     "marks": 95
-# # # }
+age = dictionary.get("age")  # get() safely looks up a key.
+print(age)
+reference.clear()
+del reference
 
-# # # for key in student:
-# # #     print(key)
-
-# # # for value in student.values():
-# # #     print(value)
-
-
-
-# # # students = {
-# # #     101: {
-# # #         "name": "Alex",
-# # #         "marks": 90
-# # #     },
-
-# # #     102: {
-# # #         "name": "John",
-# # #         "marks": 85
-# # #     }
-# # # }
-
-# # # print(students[101]["name"])
-# # # print(students[102]["marks"])
-
-# # # for roll, details in students.items():
-# # #     print(roll, details["name"], details["marks"])
-
-
-
-# # # student = {
-# # #     "name": "Alex",
-# # #     "age": 21
-# # # }
-
-# # # print("name" in student)
-# # # print("marks" in student)
-# # # print("Alex" in student.values())    
-
-
-
-# # # squares = {
-# # #     x: x ** 2
-# # #     for x in range(1, 6)
-# # # }
-
-# # # print(squares)
-
-
-
-
-
-
-# # di_ct = {
-# #      "name": "Rukhaam",
-# #      "age" : 21,
-# #      "marks": 100
-      
-# # }
-
-# # di_ct.update({
-# #      "branch" : "CSE",
-      
-# # })
-# # print(di_ct)
-# # reference  = di_ct.copy()
-# # reference.update({
-# #      "age" : 22,    
-# # })
-# # print(reference)
-# # print(di_ct)
-# # age =di_ct.get("age")
-# # print(age)
-
-# # reference.clear()
-# # del reference
-
-
-# # students = {
-# #     101: {
-# #         "name": "Alex",
-# #         "marks": 90
-# #     },
-
-# #     102: {
-# #         "name": "John",
-# #         "marks": 85
-# #     }
-# # }
-
-# # print(students[101]["name"])
-# # print(students[102]["marks"])
-
-
-# # for roll, details in students.items():
-# #     print(roll, details["name"], details["marks"])
-
-
-
-# # topper = max(students, key=lambda roll: students[roll]["marks"])
-# # print('Topper',topper)
-# # print("marks",students[topper]["marks"])
-
-# students = {
-# 101:{
-#     "name": "Alex",
-#     "marks": 90
-# },
-# 102: {
-#     "name": "John",
-#     "marks": 85
-# }
-# }
-
-# for  roll ,details in students.items(): 
-#       val =list(details.values())
-#       dict1  =dict(zip(["name","marks"],val))
-#       print(roll, dict1)
+topper = max(students, key=lambda roll: students[roll]["marks"])
+print("Topper:", topper)  # max() returns the key with the highest selected mark.
+print("Marks:", students[topper]["marks"])

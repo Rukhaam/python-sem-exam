@@ -1,9 +1,12 @@
 
 from pathlib import Path
 
+"""Examples of writing, reading, and positioning within text files."""
+
 generated_dir = Path(__file__).resolve().parent / "files-generated"
 generated_dir.mkdir(parents=True, exist_ok=True)
 notes_file = generated_dir / "notes.txt"
+demo_file = generated_dir / "demo.txt"
 
 # file = open("file.txt", "w",encoding="utf-8")
 # file.write("Hello, World!\n")
@@ -53,15 +56,16 @@ notes_file = generated_dir / "notes.txt"
 #     print(file.read())
 
     
-with open("demo.txt", "w", encoding="utf-8") as file:
+# open() creates or replaces a text file in write mode.
+with demo_file.open("w", encoding="utf-8") as file:
     file.write("ABCDEFGHIJ")
 
-with open("demo.txt", "r", encoding="utf-8") as file:
-
+# read() returns the requested number of characters.
+# tell() reports the current character position.
+# seek() moves the cursor back to a chosen position.
+with demo_file.open("r", encoding="utf-8") as file:
     print(file.read(3))
     print(file.tell())
-
     file.seek(0)
-
     print(file.read(5))
-    print(file.tell())    
+    print(file.tell())
