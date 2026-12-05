@@ -1,4 +1,6 @@
-﻿from pathlib import Path
+"""Read student CSV data, edit columns and rows, and summarize marks."""
+
+from pathlib import Path
 
 import pandas as pd
 
@@ -75,5 +77,7 @@ def main():
 
 
 # Call main() only when running this file directly, not when importing it.
+
+
 if __name__ == "__main__":
     main()

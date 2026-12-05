@@ -1,71 +1,60 @@
+"""Write, append, read, and move through text files."""
 
 from pathlib import Path
 
-"""Examples of writing, reading, and positioning within text files."""
 
-generated_dir = Path(__file__).resolve().parent / "files-generated"
-generated_dir.mkdir(parents=True, exist_ok=True)
-notes_file = generated_dir / "notes.txt"
-demo_file = generated_dir / "demo.txt"
+def main():
+    """Run this lesson's examples when the file is executed directly."""
+    # resolve() gets the full path; parent gets this script's folder.
+    generated_dir = Path(__file__).resolve().parent / "files-generated"
 
-# file = open("file.txt", "w",encoding="utf-8")
-# file.write("Hello, World!\n")
-# file.write("Marks: 95\n")
-# file.write("Subject: Python")
+    # mkdir() creates the output folder. parents=True creates missing parent folders;
+    # exist_ok=True allows the folder to exist already.
+    generated_dir.mkdir(parents=True, exist_ok=True)
+    notes_file = generated_dir / "notes.txt"
+    names_file = generated_dir / "students.txt"
+    demo_file = generated_dir / "demo.txt"
 
-# file = open("students.txt", "w", encoding="utf-8")
+    # open("w") creates or replaces a file. UTF-8 controls how text is stored.
+    # with closes the file automatically, even if an error occurs inside the block.
+    with notes_file.open("w", encoding="utf-8") as file:
+        # write() writes one string; include \n when a new line is needed.
+        file.write("Python Programming\n")
 
-# names = [
-#     "Alex\n",
-#     "John\n",
-#     "David\n"
-# ]
+    # "a" appends text to the end instead of replacing existing contents.
+    with notes_file.open("a", encoding="utf-8") as file:
+        file.write("File Handling\n")
 
-# file.writelines(names)
+    # "r" opens an existing file for reading; read() returns its contents as text.
+    with notes_file.open("r", encoding="utf-8") as file:
+        print(file.read())
 
-# file.close()
-# file.close()
+    with names_file.open("w", encoding="utf-8") as file:
+        # writelines() writes each string as supplied; it does not add newlines.
+        file.writelines(["Alex\n", "John\n", "David\n"])
+
+    with names_file.open("r", encoding="utf-8") as file:
+        # Iterating over a text file reads one line at a time.
+        for line in file:
+            # strip() removes leading and trailing whitespace, including newlines.
+            print(line.strip())
+
+    with demo_file.open("w", encoding="utf-8") as file:
+        file.write("ABCDEFGHIJ")
+
+    with demo_file.open("r", encoding="utf-8") as file:
+        # read(3) reads at most three characters and advances the file position.
+        print(file.read(3))
+        # tell() returns a position marker, not generally a character count.
+        print(file.tell())
+        # seek(0) returns to the beginning so we can read the same text again.
+        file.seek(0)
+        print(file.read(5))
+        print(file.tell())
 
 
-
-# file = open('students.txt' , 'r' , encoding='utf-8')
-
-
-# for line in file: 
-#     print(line.strip())
-
-# file.close()
-
-# file = open("student.txt", "a", encoding="utf-8")
-
-# file.write("\nSemester: 5")
-
-# file.close()
+# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
-# Write data
-# with notes_file.open("w", encoding="utf-8") as file:
-#     file.write("Python Programming\n")
-
-# # Append data
-# with notes_file.open("a", encoding="utf-8") as file:
-#     file.write("File Handling\n")
-
-# # Read data
-# with notes_file.open("r", encoding="utf-8") as file:
-#     print(file.read())
-
-    
-# open() creates or replaces a text file in write mode.
-with demo_file.open("w", encoding="utf-8") as file:
-    file.write("ABCDEFGHIJ")
-
-# read() returns the requested number of characters.
-# tell() reports the current character position.
-# seek() moves the cursor back to a chosen position.
-with demo_file.open("r", encoding="utf-8") as file:
-    print(file.read(3))
-    print(file.tell())
-    file.seek(0)
-    print(file.read(5))
-    print(file.tell())
+if __name__ == "__main__":
+    main()
