@@ -1,4 +1,16 @@
-"""Examples of normal functions, recursion, and mutable argument behavior."""
+"""Define reusable functions and see how they handle inputs and results.
+
+Definitions
+    A function is a named block of code that runs when called. A parameter
+    is a name in its definition, and an argument is a value supplied in a
+    call. A return statement sends a result back to the caller. Mutation
+    changes an existing object. Recursion is when a function calls itself,
+    and a base case is the condition that ends those calls.
+
+Use cases
+    Reuse a calculation, change a shared list, or break a problem such as
+    factorial into smaller versions of itself.
+"""
 
 
 def name_printer(name):
@@ -19,7 +31,7 @@ def addition_calculator(first, second):
 
 
 def change_number(number):
-    """Reassign the local name; the caller still refers to the original integer."""
+    """Print a larger number after binding the local name to a new integer."""
     number = number + 10
     print("Inside:", number)
 
@@ -31,7 +43,7 @@ def append_to_list(numbers):
 
 
 def replace_list(numbers):
-    """Replace only the function's local list name, not the caller's list."""
+    """Bind the local parameter to a new list, leaving the supplied list intact."""
     numbers = [100, 200]
 
 
@@ -39,14 +51,14 @@ def add_using_recursion(number):
     """Return the sum from number down to zero using recursion."""
     if number < 0:
         raise ValueError("number must be non-negative")
-    # The base case stops recursion; each call otherwise moves closer to zero.
+    # Zero ends the recursion. Subtracting one brings each call closer to it.
     if number == 0:
         return 0
     return number + add_using_recursion(number - 1)
 
 
 def factorial(number):
-    """Return number! using direct recursion."""
+    """Return the product of the integers from 1 through number, with 0! = 1."""
     if number < 0:
         raise ValueError("number must be non-negative")
     if number == 0 or number == 1:
@@ -55,7 +67,7 @@ def factorial(number):
 
 
 def tail_factorial(number, result=1):
-    """Return number! while passing the running result as an argument."""
+    """Compute factorial with an accumulator that stores the running product."""
     # Python still uses a new stack frame for each tail-recursive call.
     if number < 0:
         raise ValueError("number must be non-negative")
@@ -65,7 +77,7 @@ def tail_factorial(number, result=1):
 
 
 def main():
-    """Run this lesson's examples when the file is executed directly."""
+    """Call functions that print, return values, mutate lists, and recurse."""
     name_printer("Alice")
 
     print_even_numbers([10, 20, 11, 2, 3, 4, 5])
@@ -86,7 +98,7 @@ def main():
 
     print("The addition of numbers from 1 to 5 is:", add_using_recursion(5))
 
-    # input() reads text; int() converts it to a whole number.
+    # Factorial in this lesson expects a non-negative integer.
     number = int(input("Enter a non-negative number: "))
     if number < 0:
         print("Invalid input")
@@ -94,9 +106,6 @@ def main():
         print("Factorial:", factorial(number))
 
     print("Tail-recursive factorial:", tail_factorial(5))
-
-
-# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
 if __name__ == "__main__":

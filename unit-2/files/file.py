@@ -1,15 +1,25 @@
-"""Write, append, read, and move through text files."""
+"""Write, append, read, and revisit sections of text files.
+
+Definitions
+    A file mode tells Python how to open a file. Text mode works with strings
+    by decoding and encoding bytes. A context manager (with) closes the file
+    when its block finishes. The file position marks where reading resumes.
+
+Use cases
+    Save notes, process a line-by-line report, or reread the start of a file.
+    This lesson creates or replaces sample files in files-generated next to
+    the script.
+"""
 
 from pathlib import Path
 
 
 def main():
-    """Run this lesson's examples when the file is executed directly."""
-    # resolve() gets the full path; parent gets this script's folder.
+    """Demonstrate write, append, line iteration, and positioning in text files."""
+    # Build paths relative to the script so they work from any working directory.
     generated_dir = Path(__file__).resolve().parent / "files-generated"
 
-    # mkdir() creates the output folder. parents=True creates missing parent folders;
-    # exist_ok=True allows the folder to exist already.
+    # Create any missing parent folders and allow the directory to exist already.
     generated_dir.mkdir(parents=True, exist_ok=True)
     notes_file = generated_dir / "notes.txt"
     names_file = generated_dir / "students.txt"
@@ -25,12 +35,12 @@ def main():
     with notes_file.open("a", encoding="utf-8") as file:
         file.write("File Handling\n")
 
-    # "r" opens an existing file for reading; read() returns its contents as text.
+    # "r" opens an existing file for reading. read() returns its contents as text.
     with notes_file.open("r", encoding="utf-8") as file:
         print(file.read())
 
     with names_file.open("w", encoding="utf-8") as file:
-        # writelines() writes each string as supplied; it does not add newlines.
+        # Include a newline in each string to put it on a separate line.
         file.writelines(["Alex\n", "John\n", "David\n"])
 
     with names_file.open("r", encoding="utf-8") as file:
@@ -45,15 +55,12 @@ def main():
     with demo_file.open("r", encoding="utf-8") as file:
         # read(3) reads at most three characters and advances the file position.
         print(file.read(3))
-        # tell() returns a position marker, not generally a character count.
+        # tell() returns a position marker that can be passed back to seek().
         print(file.tell())
         # seek(0) returns to the beginning so we can read the same text again.
         file.seek(0)
         print(file.read(5))
         print(file.tell())
-
-
-# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
 if __name__ == "__main__":

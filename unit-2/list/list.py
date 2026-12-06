@@ -1,10 +1,21 @@
-"""Examples of list indexing and copy behavior."""
+"""Read, update, and copy Python lists.
+
+Definitions
+    A list is an ordered, mutable collection. An index selects one item, and
+    a slice selects a range of items using start, stop, and any step. An alias
+    is another name for the same object. A shallow copy creates a new outer
+    list with shared items. A deep copy also copies nested mutable objects.
+
+Use cases
+    Manage a changing list of names, take a subset of records, or copy a
+    nested list before editing it independently.
+"""
 
 import copy
 
 
 def main():
-    """Run this lesson's examples when the file is executed directly."""
+    """Show list operations and compare aliasing, shallow copies, and deep copies."""
     numbers = [10, 20, 30, 40]
     names = ["John", "Alice", "Bob", "Eve"]
 
@@ -13,26 +24,26 @@ def main():
     print(numbers[-1])  # Last item.
     print(numbers[::2])  # Take every second item.
     print(numbers[::-1])  # Reverse the list.
-    numbers.append(50)
-    print(numbers)  # append() adds one item at the end.
+    numbers.append(50)  # Add one item at the end.
+    print(numbers)
     numbers.extend([60, 70])  # extend() adds every item from another list.
     print(numbers)
-    numbers.insert(1, 0)
-    print(numbers)  # insert() places an item at a chosen index.
+    numbers.insert(1, 0)  # Insert the value 0 at index 1.
+    print(numbers)
     numbers.remove(0)  # remove() deletes the first matching value.
     print(numbers)
     removed = numbers.pop()
     print("Popped:", removed)  # pop() removes and returns the final item.
     print("List:", numbers)
 
-    # Reference: both names point to the same list object.
+    # Both names refer to the same list, so either name shows the appended item.
     a = [10, 20, 30]
     b = a
     b.append(40)
     print(a)
     print(b)
 
-    # Shallow copy: copy() and slicing create separate outer lists.
+    # All three approaches create separate outer lists.
     a = [10, 20, 30]
     b = a.copy()
     c = a[:]
@@ -43,15 +54,12 @@ def main():
     print(c)
     print(d)
 
-    # Deep copy: deepcopy() also copies nested objects.
+    # deepcopy() copies the inner lists, so editing b[0] leaves a[0] intact.
     a = [[1, 2], [3, 4]]
     b = copy.deepcopy(a)
     b[0][0] = 100
     print(a)
     print(b)
-
-
-# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
 if __name__ == "__main__":

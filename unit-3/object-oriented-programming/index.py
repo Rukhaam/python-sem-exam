@@ -1,4 +1,15 @@
-"""Create a student object and work with its attributes."""
+"""Create a Student object and access its attributes.
+
+Definitions
+    A class defines the structure and behavior of its objects. An instance is
+    one object created from a class. An attribute is a named value on an
+    object or class. A method is a function defined on a class, and self
+    refers to the instance calling an instance method.
+
+Use cases
+    Keep a student's name and marks together and display them through a
+    method. Use an attribute name supplied as text when it is chosen at runtime.
+"""
 
 
 class Student:
@@ -16,18 +27,15 @@ class Student:
 
 
 def main():
-    """Run this lesson's examples when the file is executed directly."""
+    """Create a student and demonstrate attribute access by name."""
     student = Student("RUKHAAM", 100)
     student.display()
     # getattr() reads an attribute using its name as text.
     print(getattr(student, "name"))
-    # setattr() sets an attribute using its name as text.
+    # setattr() can assign an attribute whose name is a string.
     setattr(student, "marks", 100)
-    # hasattr() checks whether an attribute exists and returns True or False.
+    # hasattr() tests whether this attribute can be accessed.
     print(hasattr(student, "marks"))
-
-
-# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
 if __name__ == "__main__":

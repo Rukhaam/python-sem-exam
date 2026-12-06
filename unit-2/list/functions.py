@@ -1,15 +1,26 @@
-"""Examples of list argument behavior, searching, sorting, and matrices."""
+"""Apply common algorithms to lists and lists of lists.
+
+Definitions
+    An in-place operation modifies the supplied object. Linear search checks
+    items in order. Binary search narrows a sorted list by halves. A sort key
+    provides the value used to order each item. A matrix is a grid of values
+    represented here by a list of rows.
+
+Use cases
+    Find an ID, rank students by marks, filter a collection, or process a grid
+    one row at a time.
+"""
 
 
 def modify_in_place(numbers):
-    """Change values inside the supplied list directly."""
+    """Append 40 and set the first element of the supplied list to 100."""
     # append() adds one item to the end of the existing list.
     numbers.append(40)
     numbers[0] = 100
 
 
 def append_and_display(numbers):
-    """Add a value inside the function to show copy behavior."""
+    """Append 40 to the supplied list and display its contents."""
     numbers.append(40)
     print("Inside:", numbers)
 
@@ -40,7 +51,7 @@ def squares(n):
 
 
 def linear_search(numbers, target):
-    """Find target by checking each item from left to right."""
+    """Return the first index matching target, or -1 if it is absent."""
     # enumerate() gives each item together with its zero-based position.
     for index, number in enumerate(numbers):
         if number == target:
@@ -49,7 +60,7 @@ def linear_search(numbers, target):
 
 
 def binary_search(numbers, target):
-    """Return the target index, or -1; numbers must be sorted ascending."""
+    """Search an ascending list and return a matching index, or -1 if absent."""
     # Discard half the remaining search area after each comparison.
     low = 0
     high = len(numbers) - 1
@@ -65,13 +76,13 @@ def binary_search(numbers, target):
 
 
 def main():
-    """Run this lesson's examples when the file is executed directly."""
+    """Demonstrate mutation, filtering, searching, sorting, and matrix traversal."""
     values = [10, 20, 30]
     modify_in_place(values)
     print(values)
 
     values = [10, 20, 30]
-    # copy() creates a separate outer list, so the original is unchanged.
+    # Pass a shallow copy so the function appends to a separate list.
     append_and_display(values.copy())
     print("Outside:", values)
 
@@ -109,7 +120,8 @@ def main():
         {"name": "John", "marks": 95},
         {"name": "David", "marks": 70}
     ]
-    students.sort(key=lambda student: student["marks"], reverse=True)  # lambda creates a short key function.
+    # The lambda function extracts marks to sort the records from highest to lowest.
+    students.sort(key=lambda student: student["marks"], reverse=True)
     print(students)
 
     matrix = [
@@ -117,13 +129,11 @@ def main():
         [4, 5, 6],
         [7, 8, 9]
     ]
+    # Traverse all columns in each row before advancing to the next row.
     for row in matrix:
         for value in row:
             print(value, end=" ")
         print()
-
-
-# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
 if __name__ == "__main__":

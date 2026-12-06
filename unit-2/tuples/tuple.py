@@ -1,8 +1,18 @@
-"""Examples of tuple creation, indexing, operations, and unpacking."""
+"""Group, access, and unpack values with tuples.
+
+Definitions
+    A tuple is an ordered sequence whose item references are fixed after it
+    is created. Packing combines values into one tuple. Unpacking assigns its
+    items to separate names. A one-item tuple needs a trailing comma.
+
+Use cases
+    Group related values such as a student's name, age, and marks, or return
+    coordinates together from a function.
+"""
 
 
 def main():
-    """Run this lesson's examples when the file is executed directly."""
+    """Create tuples, access items, combine sequences, and unpack a student record."""
     numbers = (10, 20, 30)
     mixed = (10, "Python", True)
     empty = ()
@@ -16,6 +26,7 @@ def main():
     print(type(not_a_tuple))  # Parentheses alone do not create a tuple.
     print(type(single_value))  # A trailing comma creates a one-item tuple.
 
+    # Indexing selects one item. Slicing selects a range up to the excluded stop.
     numbers = (10, 20, 30, 40, 50)
 
     print(numbers[0])  # Indexing starts at zero.
@@ -38,17 +49,13 @@ def main():
     print(max(numbers))  # max() finds the largest item.
     print(sum(numbers))  # sum() adds all numeric items.
 
-    # Packing combines values into one tuple.
+    # The fields unpack in the same order they were packed.
     student = "Alex", 21, 90
-    # Unpacking assigns tuple items to separate variables.
     name, age, marks = student
 
     print(name)
     print(age)
     print(marks)
-
-
-# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
 if __name__ == "__main__":

@@ -1,4 +1,15 @@
-"""Reuse a parent's code with single and multiple inheritance."""
+"""Reuse attributes and methods with single and multiple inheritance.
+
+Definitions
+    A base class provides behavior that a subclass can inherit. Single
+    inheritance uses one base class. Multiple inheritance uses two or more.
+    The method resolution order (MRO) determines where Python looks for
+    attributes and methods. super() delegates to the next class in that order.
+
+Use cases
+    Give different animal types shared attributes, or combine behaviors from
+    several classes in a single object.
+"""
 
 
 class Animal:
@@ -14,7 +25,7 @@ class Dog(Animal):
     """Inherit the attributes of Animal and add a display method."""
 
     def __init__(self, name, food):
-        """Let the parent initialize the attributes instead of repeating it."""
+        """Delegate initialization of the shared attributes to Animal."""
         # super() gives access to the next class in Python's method lookup order.
         super().__init__(name, food)
 
@@ -42,20 +53,17 @@ class B:
 class C(A, B):
     """Inherit methods from both A and B (multiple inheritance)."""
 
-    # pass leaves the class body empty; inherited methods are still available.
+    # Inheritance supplies both methods, so C needs no method definitions here.
     pass
 
 
 def main():
-    """Run this lesson's examples when the file is executed directly."""
+    """Call methods on objects that inherit from one or two base classes."""
     dog = Dog("Xoro", "dog food")
     dog.name_printer()
     child = C()
     child.show_a()
     child.show_b()
-
-
-# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
 if __name__ == "__main__":

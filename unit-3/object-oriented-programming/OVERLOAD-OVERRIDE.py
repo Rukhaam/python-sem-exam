@@ -1,23 +1,24 @@
-"""Compare flexible arguments (overloading-like behavior) with overriding."""
+"""Compare a flexible method call with subclass method overriding.
 
-# METHOD OVERLOADING (using variable arguments)
-# Overloading lets the same method work with different numbers of arguments.
-# Python does not support separate same-name method definitions like Java.
-# We can achieve similar behavior with *args.
+Definitions
+    Method overloading gives the same method name several signatures. In a
+    Python class, a later definition with the same name replaces the earlier
+    one. One method can instead use *args to collect extra positional arguments
+    in a tuple. Overriding is when a subclass defines its own inherited method.
+
+Use cases
+    Accept varying numbers of values in a calculator or give each animal
+    type its own sound behind a shared method name.
+"""
 
 
 class Calculator:
-    """Use one flexible method instead of several same-name definitions."""
+    """Add any number of values through one method."""
 
     def add(self, *numbers):
         """Return the total of any number of numeric arguments (zero if empty)."""
-        # self refers to the object calling this method.
-        # *numbers collects all supplied numbers into a tuple.
-        # sum() adds the values and returns their total.
+        # *numbers collects the supplied positional arguments for sum().
         return sum(numbers)
-
-# METHOD OVERRIDING
-# A child class provides its own version of a parent class method.
 
 
 class Animal:
@@ -30,38 +31,35 @@ class Animal:
 
 class Dog(Animal):
     """Inherit from Animal and provide a dog-specific sound."""
-    # Overrides sound() inherited from Animal.
+
     def sound(self):
-        """Replace the inherited sound with Bark."""
+        """Print the dog-specific sound."""
         print("Bark")
 
 
 class Cat(Animal):
     """Inherit from Animal and provide a cat-specific sound."""
-    # Overrides sound() inherited from Animal.
+
     def sound(self):
-        """Replace the inherited sound with Meow."""
+        """Print the cat-specific sound."""
         print("Meow")
 
 
 def main():
-    """Run this lesson's examples when the file is executed directly."""
+    """Call add() with different argument counts and use the overridden methods."""
     calculator = Calculator()
 
-    # The same add() method accepts two, three, or four numbers.
-    # print() displays the returned answer in the terminal.
+    # All three calls use the same method with a different number of arguments.
     print("Adding two numbers:", calculator.add(10, 20))          # 30
     print("Adding three numbers:", calculator.add(10, 20, 30))    # 60
     print("Adding four numbers:", calculator.add(10, 20, 30, 40))  # 100
 
+    # The type of the object determines which sound() implementation runs.
     cat = Cat()
     cat.sound()  # Calls Cat.sound() and displays Meow.
 
     dog = Dog()
     dog.sound()  # Calls Dog.sound() and displays Bark.
-
-
-# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
 if __name__ == "__main__":

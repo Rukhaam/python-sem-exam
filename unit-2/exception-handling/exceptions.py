@@ -1,4 +1,15 @@
-"""Examples of catching, propagating, and explaining exceptions."""
+"""Handle errors and trace how exceptions travel between functions.
+
+Definitions
+    An exception describes a problem or other unusual event during execution.
+    A try block contains code that may raise one. An except block handles
+    matching exceptions. Propagation passes an exception up through callers
+    until a matching handler is found. The raise statement triggers an exception.
+
+Use cases
+    Handle invalid input, explain a failed file read, or clean up after an
+    operation whether it succeeds or fails.
+"""
 
 from pathlib import Path
 
@@ -19,19 +30,20 @@ def function1():
 
 
 def main():
-    """Run this lesson's examples when the file is executed directly."""
-    # try runs code that may fail; except handles the named error.
+    """Demonstrate conversion, arithmetic, file access, and a simulated connection error."""
+    # int() raises ValueError when the text is invalid for an integer.
     try:
         number = int("hello")
     except ValueError as e:
         print(f"ValueError occurred: {e}")
 
+    # The error from function3() reaches the handler through function2() and function1().
     try:
         function1()
     except ZeroDivisionError as e:
         print(f"ZeroDivisionError occurred: {e}")
 
-    # else runs if try succeeds; finally runs whether or not an error occurs.
+    # else runs if try succeeds. finally runs whether the division succeeds or fails.
     number = 0
     try:
         result = number / 2
@@ -50,13 +62,14 @@ def main():
         print("File does not exist")
     except PermissionError:
         print("Permission denied")
+    # Handle the more general file error after the specific file errors.
     except OSError as error:
         print("File error:", error)
     finally:
         print("File operation completed")
 
     try:
-        # This simulates a failed connection; no real database is contacted.
+        # None stands in for an unavailable database connection.
         db_connection = None
         if db_connection is None:
             raise ConnectionError("Failed to connect to the database")
@@ -64,9 +77,6 @@ def main():
             print("Database connection successful")
     except ConnectionError as e:
         print(f"ConnectionError occurred: {e}")
-
-
-# This guard prevents prompts, printing, and file writes when importing the lesson.
 
 
 if __name__ == "__main__":
